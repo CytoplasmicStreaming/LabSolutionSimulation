@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realtime Analysis — Prominence LC-20 Simulator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c12c659a2fa4d83c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#0047AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5FD6',
+        'light-on-primary-container': '#DDE4FF',
+        'light-secondary': '#4C5D8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6C8FD',
+        'light-on-secondary-container': '#415381',
+        'light-tertiary': '#883400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4500',
+        'light-on-tertiary-container': '#FFDFD2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E3',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FD',
+        'light-surface-container': '#EDEDF7',
+        'light-surface-container-high': '#E7E7F2',
+        'light-surface-container-highest': '#E1E2EC',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#2E3038',
+        'light-inverse-on-surface': '#F0F0FA',
+        'light-inverse-primary': '#B1C5FF',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D5FD6',
+        'dark-on-primary-container': '#DDE4FF',
+        'dark-secondary': '#B4C5FA',
+        'dark-on-secondary': '#1C2F5A',
+        'dark-secondary-container': '#344572',
+        'dark-on-secondary-container': '#A2B4E8',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#AF4500',
+        'dark-on-tertiary-container': '#FFDFD2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E1E2EC',
+        'dark-surface': '#11131A',
+        'dark-surface-dim': '#11131A',
+        'dark-surface-bright': '#373941',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#32343C',
+        'dark-on-surface': '#E1E2EC',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#E1E2EC',
+        'dark-inverse-on-surface': '#2E3038',
+        'dark-inverse-primary': '#0957CE',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    .clay-card {
+      box-shadow: 0 10px 24px -6px rgba(0, 71, 175, 0.08), 0 2px 6px rgba(25, 27, 35, 0.04), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    }
+    .clay-btn-primary {
+      box-shadow: 0 6px 14px -3px rgba(0, 71, 175, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.28);
+    }
+    .clay-btn-surface {
+      box-shadow: 0 4px 12px -2px rgba(25, 27, 35, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Shared Realtime Analysis Top Window & Toolbar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../01-main-launcher/LabSolutionsMain.html" class="clay-btn-surface inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant hover:text-light-primary" aria-label="Back to LabSolutions Main">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">LabSolutions [Realtime Analysis] — Prominence LC-20 (PDA)</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">System: LC-20AD Binary · SIL-20A · CTO-20A · SPD-M20A</p>
+        </div>
+      </div>
+
+      <!-- Instrument Quick Control Toolbar -->
+      <div class="flex items-center gap-gutter-sm">
+        <button id="toggle-pump" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="clay-btn-surface inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">water_pump</span>
+          <span data-design-text-token="label-lg">Pump ON</span>
+        </button>
+        <button id="toggle-oven" type="button" class="clay-btn-surface inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">thermostat</span>
+          <span data-design-text-token="label-lg">Oven ON</span>
+        </button>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+          <span data-design-text-token="label-sm">Ready</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Left Assistant Bar + Center Instrument Monitor -->
+    <div class="flex-1 flex gap-gutter-lg p-gutter-lg">
+      <!-- Left Assistant Bar (Authentic LabSolutions Realtime Analysis Panel) -->
+      <aside class="w-56 shrink-0 clay-card bg-light-surface-container-lowest rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-gutter-xs">ASSISTANT BAR</p>
+
+          <nav aria-label="Realtime Analysis Assistant Bar" class="flex flex-col gap-gutter-sm">
+            <!-- Data Acquisition (Links to Method Editor) -->
+            <a href="../03-method-editor/MethodEditor.html" class="clay-btn-surface flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change text-center group">
+              <span class="material-symbols-outlined text-headline-lg text-light-primary group-hover:text-light-on-primary" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Data Acquisition</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-80">Method 작성 및 단일 분석</span>
+            </a>
+
+            <!-- Realtime Batch (Links to Batch Editor) -->
+            <a href="../04-realtime-batch/RealtimeBatch.html" class="clay-btn-surface flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change text-center group">
+              <span class="material-symbols-outlined text-headline-lg text-light-primary group-hover:text-light-on-primary" aria-hidden="true">table_chart</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Realtime Batch</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-80">연속 시료 Batch 작성</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">안내 (Guide)</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            좌측 패널에서 <strong>Data Acquisition</strong>(메소드 작성) 또는 <strong>Realtime Batch</strong>(배치 작성)를 선택하세요.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Center Bento Workspace: Live Instrument Monitor + Real-time Chromatogram -->
+      <main class="flex-1 flex flex-col gap-gutter-lg">
+        <!-- Top Bento Row: 4 Prominence LC-20 Hardware Module Cards -->
+        <section aria-label="Prominence LC-20 Module Status" class="grid grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Pump A/B Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="clay-card bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PUMP (LC-20AD)</span>
+              <span id="pump-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Running</span>
+            </div>
+            <div>
+              <p id="pump-flow-readout" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-light-on-surface tabular-nums">1.000 mL/min</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Pressure: 12.4 MPa · B: 15.0%</p>
+            </div>
+          </article>
+
+          <!-- Autosampler Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="clay-card bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">AUTOSAMPLER (SIL-20A)</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Ready</span>
+            </div>
+            <div>
+              <p data-design-text-token="headline-lg" class="font-mono text-headline-lg text-light-on-surface tabular-nums">15.0 °C</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Vial #1 · Rinse: Ready</p>
+            </div>
+          </article>
+
+          <!-- Column Oven Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="clay-card bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">COLUMN OVEN (CTO-20A)</span>
+              <span id="oven-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">40.0 °C</span>
+            </div>
+            <div>
+              <p id="oven-temp-readout" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-light-on-surface tabular-nums">40.0 °C</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Target: 40.0 °C · Max: 85 °C</p>
+            </div>
+          </article>
+
+          <!-- PDA Detector Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="clay-card bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PDA (SPD-M20A)</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">D2 Lamp ON</span>
+            </div>
+            <div>
+              <p data-design-text-token="headline-lg" class="font-mono text-headline-lg text-light-on-surface tabular-nums">254 nm</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Cell: 40.0 °C · 190–400 nm</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Center Bento Panel: Live Baseline / Chromatogram Monitor -->
+        <section class="flex-1 clay-card bg-light-surface-container-lowest rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Realtime Chromatogram Monitor (Ch1: 254 nm)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Active Method: Paraben_Gradient_LC20.lcm · Baseline Equilibrated</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="../03-method-editor/MethodEditor.html" class="clay-btn-primary inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-lg">Method 작성으로 이동</span>
+              </a>
+              <a href="../04-realtime-batch/RealtimeBatch.html" class="clay-btn-surface inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">playlist_play</span>
+                <span data-design-text-token="label-lg">Batch 작성으로 이동</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Recessed Plot Area -->
+          <div class="flex-1 min-h-64 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">mAU (0.00 – 120.00)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">Baseline Drift: +0.02 mAU/min</span>
+            </div>
+
+            <svg viewBox="0 0 800 220" class="w-full h-48" aria-label="Sample HPLC baseline and chromatogram">
+              <line x1="40" y1="190" x2="780" y2="190" stroke="#C3C6D6" stroke-width="1"></line>
+              <line x1="40" y1="20" x2="40" y2="190" stroke="#C3C6D6" stroke-width="1"></line>
+              <path d="M 40 185 L 180 185 Q 200 185 210 120 Q 220 35 230 120 Q 240 185 260 185 L 360 185 Q 380 185 395 95 Q 408 25 422 95 Q 435 185 455 185 L 580 185 Q 600 185 612 145 Q 624 100 636 145 Q 648 185 670 185 L 780 185" fill="none" stroke="#0047AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+
+            <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+              <span>0.0 min</span>
+              <span>2.5 min</span>
+              <span>5.0 min</span>
+              <span>7.5 min</span>
+              <span>10.0 min</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xl py-gutter-sm flex items-center justify-between">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        Instrument: Prominence LC-20 (PDA) · Status: Ready for Acquisition
+      </p>
+      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+        Flow: 1.000 mL/min · 12.4 MPa · 40.0 °C
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const pumpBtn = document.getElementById('toggle-pump');
+      const pumpBadge = document.getElementById('pump-badge');
+      const pumpFlow = document.getElementById('pump-flow-readout');
+      let pumpOn = true;
+
+      pumpBtn.addEventListener('click', function () {
+        pumpOn = !pumpOn;
+        pumpBtn.querySelector('span[data-design-text-token]').textContent = pumpOn ? 'Pump ON' : 'Pump OFF';
+        pumpBadge.textContent = pumpOn ? 'Running' : 'Standby';
+        pumpBadge.className = pumpOn
+          ? 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm'
+          : 'px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+        pumpFlow.textContent = pumpOn ? '1.000 mL/min' : '0.000 mL/min';
+      });
+
+      const ovenBtn = document.getElementById('toggle-oven');
+      const ovenBadge = document.getElementById('oven-badge');
+      const ovenTemp = document.getElementById('oven-temp-readout');
+      let ovenOn = true;
+
+      ovenBtn.addEventListener('click', function () {
+        ovenOn = !ovenOn;
+        ovenBtn.querySelector('span[data-design-text-token]').textContent = ovenOn ? 'Oven ON' : 'Oven OFF';
+        ovenBadge.textContent = ovenOn ? '40.0 °C' : 'Ambient';
+        ovenBadge.className = ovenOn
+          ? 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm'
+          : 'px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+        ovenTemp.textContent = ovenOn ? '40.0 °C' : '24.5 °C';
+      });
+    })();
+  </script>
+
+
+</body></html>

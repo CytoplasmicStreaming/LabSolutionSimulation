@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #0F766E;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E4F2F0;
+  --color-on-success-container: #115E59;
+
+  --color-warning: #A16207;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #F7F1E1;
+  --color-on-warning-container: #713F12;
+
+  --color-light-primary: #1F2329;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #343942;
+  --color-light-on-primary-container: #E8EAEE;
+  --color-light-secondary: #525760;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #DCDFE4;
+  --color-light-on-secondary-container: #343942;
+  --color-light-tertiary: #6B707A;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #E4E6EA;
+  --color-light-on-tertiary-container: #1F2329;
+  --color-light-error: #B91C1C;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #F9E5E5;
+  --color-light-on-error-container: #7F1D1D;
+
+  --color-light-background: #F6F6F7;
+  --color-light-on-background: #181A1F;
+  --color-light-surface: #F6F6F7;
+  --color-light-surface-dim: #DCDFE4;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F3F5;
+  --color-light-surface-container: #E9EBEE;
+  --color-light-surface-container-high: #E2E4E8;
+  --color-light-surface-container-highest: #D8DBE0;
+  --color-light-on-surface: #181A1F;
+  --color-light-surface-variant: #E4E6EA;
+  --color-light-on-surface-variant: #4B5058;
+  --color-light-outline: #737882;
+  --color-light-outline-variant: #CFD3DA;
+
+  --font-display: "Jost", "Instrument Sans", sans-serif;
+  --font-headline: "Jost", "Instrument Sans", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+  }
+}
+
+.clay-card {
+  box-shadow:
+    0 10px 24px -8px rgba(24, 26, 31, 0.08),
+    0 2px 6px rgba(24, 26, 31, 0.04),
+    inset 0 1px 2px rgba(255, 255, 255, 0.92);
+}
+
+.clay-btn-primary {
+  box-shadow:
+    0 6px 14px -4px rgba(24, 26, 31, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.18);
+}
+
+.clay-btn-surface {
+  box-shadow:
+    0 3px 10px -2px rgba(24, 26, 31, 0.07),
+    inset 0 1px 2px rgba(255, 255, 255, 0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

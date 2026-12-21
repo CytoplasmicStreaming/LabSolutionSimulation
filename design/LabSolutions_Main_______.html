@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabSolutions Main — Prominence LC-20 Simulator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c12c659a2fa4d83c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#0047AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5FD6',
+        'light-on-primary-container': '#DDE4FF',
+        'light-secondary': '#4C5D8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6C8FD',
+        'light-on-secondary-container': '#415381',
+        'light-tertiary': '#883400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4500',
+        'light-on-tertiary-container': '#FFDFD2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E3',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FD',
+        'light-surface-container': '#EDEDF7',
+        'light-surface-container-high': '#E7E7F2',
+        'light-surface-container-highest': '#E1E2EC',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#2E3038',
+        'light-inverse-on-surface': '#F0F0FA',
+        'light-inverse-primary': '#B1C5FF',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D5FD6',
+        'dark-on-primary-container': '#DDE4FF',
+        'dark-secondary': '#B4C5FA',
+        'dark-on-secondary': '#1C2F5A',
+        'dark-secondary-container': '#344572',
+        'dark-on-secondary-container': '#A2B4E8',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#AF4500',
+        'dark-on-tertiary-container': '#FFDFD2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E1E2EC',
+        'dark-surface': '#11131A',
+        'dark-surface-dim': '#11131A',
+        'dark-surface-bright': '#373941',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#32343C',
+        'dark-on-surface': '#E1E2EC',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#E1E2EC',
+        'dark-inverse-on-surface': '#2E3038',
+        'dark-inverse-primary': '#0957CE',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    .clay-card {
+      box-shadow: 0 12px 28px -6px rgba(0, 71, 175, 0.09), 0 3px 8px rgba(25, 27, 35, 0.04), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    }
+    .clay-btn-primary {
+      box-shadow: 0 6px 14px -3px rgba(0, 71, 175, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.28);
+    }
+    .clay-btn-surface {
+      box-shadow: 0 4px 12px -2px rgba(25, 27, 35, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Top LabSolutions Main Window Bar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center clay-btn-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">science</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">LabSolutions Main</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shimadzu Prominence LC-20 HPLC Training Simulator</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main menu" class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm">LC-20 System Online</span>
+        </span>
+        <div class="px-gutter-md py-gutter-xs rounded-DEFAULT bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">
+          <span data-design-text-token="mono-sm">Operator: Admin</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main LabSolutions Launcher Body: Left Category Tree + Center Bento Grid -->
+    <div class="flex-1 grid grid-cols-12 gap-gutter-lg p-gutter-xl">
+      <!-- Left Navigation Tree (Authentic LabSolutions Main Sidebar) -->
+      <aside class="col-span-3 clay-card bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mb-gutter-sm">WORKSPACE</p>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <button type="button" data-filter="all" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg text-left">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+                <span data-design-text-token="label-lg">Instruments &amp; Analysis</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-filter="instruments" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">biotech</span>
+                <span data-design-text-token="label-lg">Realtime Instruments</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-filter="postrun" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+                <span data-design-text-token="label-lg">Postrun Analysis</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Connected Hardware</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CBM-20A System Controller</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2x LC-20AD · SIL-20A · CTO-20A · SPD-M20A</p>
+        </div>
+      </aside>
+
+      <!-- Center Launcher Bento Workspace -->
+      <main class="col-span-9 flex flex-col gap-gutter-lg">
+        <div class="flex items-end justify-between">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">프로그램 선택 (Select Program)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              기기를 제어하고 메소드를 작성하려면 <strong>PDA</strong>를, 데이터 분석 화면을 보려면 <strong>Postrun</strong>을 선택하세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary Bento Launcher Grid: PDA & Postrun -->
+        <div class="grid grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- PDA (Realtime Analysis) Card -->
+          <a href="../02-realtime-analysis/RealtimeAnalysis.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="clay-card bg-light-surface-container-lowest rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-transform duration-state-change ease-state-change hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between">
+                <div class="w-14 h-14 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center clay-btn-primary">
+                  <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">precision_manufacturing</span>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Ready · 기기 사용</span>
+                </span>
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">PDA (Prominence LC-20)</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Realtime Analysis · 실시간 기기 제어</p>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                펌프, 오토샘플러, 컬럼 오븐, PDA 검출기 설정 및 메소드(Method)·배치(Batch) 시퀀스를 작성하고 실행합니다.
+              </p>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">SPD-M20A · 190–800 nm</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg clay-btn-primary">
+                <span data-design-text-token="label-lg">기기 사용 시작</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Postrun (Data Analysis) Card -->
+          <div id="btn-postrun" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="clay-card bg-light-surface-container-lowest rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg cursor-pointer transition-transform duration-state-change ease-state-change hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between">
+                <div class="w-14 h-14 rounded-lg bg-light-surface-container text-light-secondary flex items-center justify-center clay-btn-surface">
+                  <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">monitoring</span>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Preview Only</span>
+                </span>
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Postrun</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Postrun Analysis · 데이터 분석</p>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                획득한 크로마토그램(.lcd)의 피크 적분, 검량선 작성 및 분석 리포트를 확인하는 데이터 분석 창입니다.
+              </p>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Offline Data Viewer</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg clay-btn-surface">
+                <span data-design-text-token="label-lg">Postrun 열기</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Bento Row: Quick Training Reference -->
+        <div class="grid grid-cols-3 gap-gutter-lg">
+          <div class="clay-card bg-light-surface-container-low rounded-xl p-gutter-lg flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">tune</span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">1. Method 작성</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">9개 모듈 탭 파라미터 설정</p>
+            </div>
+          </div>
+          <div class="clay-card bg-light-surface-container-low rounded-xl p-gutter-lg flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">playlist_add_check</span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">2. Batch 시퀀스</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">연속 시료 주입 테이블 구성</p>
+            </div>
+          </div>
+          <div class="clay-card bg-light-surface-container-low rounded-xl p-gutter-lg flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-lg text-success" aria-hidden="true">water_drop</span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">3. AutoPurge &amp; Equilibration</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">이동상 퍼지 및 컬럼 안정화</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom LabSolutions Status Bar -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xl py-gutter-sm flex items-center justify-between">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        Project: C:\LabSolutions\Data\Project1 · Prominence LC-20AD / SPD-M20A
+      </p>
+      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+        LabSolutions Sim v5.97
+      </p>
+    </footer>
+  </div>
+
+  <!-- Postrun Stub Modal (Since Postrun is intentionally not fully implemented) -->
+  <div id="postrun-modal" hidden class="fixed inset-0 bg-light-on-surface/40 flex items-center justify-center p-gutter-xl z-50">
+    <div class="clay-card bg-light-surface-container-lowest rounded-xl p-gutter-xl max-w-lg w-full flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-DEFAULT bg-light-surface-container text-light-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">analytics</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Postrun Analysis (데이터 분석 첫 화면)</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Offline Chromatogram &amp; Quantitative Processing</p>
+          </div>
+        </div>
+        <button id="close-postrun" type="button" aria-label="Close Postrun preview" class="w-9 h-9 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-sm">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+          본 시뮬레이터는 <strong>기기 사용(PDA · Realtime Analysis)</strong> 학습에 집중하기 위해 데이터 분석(Postrun) 기능은 기본 진입 화면으로만 제공됩니다.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          실제 LabSolutions에서는 이곳에서 Data Analysis, Batch Processing, Report Format 등을 수행합니다.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="dismiss-postrun" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">닫기</span>
+        </button>
+        <a href="../02-realtime-analysis/RealtimeAnalysis.html" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg clay-btn-primary">
+          <span data-design-text-token="label-lg">PDA 기기 사용으로 이동</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const postrunBtn = document.getElementById('btn-postrun');
+      const modal = document.getElementById('postrun-modal');
+      const closeBtn = document.getElementById('close-postrun');
+      const dismissBtn = document.getElementById('dismiss-postrun');
+
+      function openModal() { modal.hidden = false; }
+      function closeModal() { modal.hidden = true; }
+
+      postrunBtn.addEventListener('click', openModal);
+      postrunBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal();
+        }
+      });
+      closeBtn.addEventListener('click', closeModal);
+      dismissBtn.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>

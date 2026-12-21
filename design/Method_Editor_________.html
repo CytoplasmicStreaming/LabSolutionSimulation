@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Method Editor — Prominence LC-20 Simulator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c12c659a2fa4d83c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#0047AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5FD6',
+        'light-on-primary-container': '#DDE4FF',
+        'light-secondary': '#4C5D8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6C8FD',
+        'light-on-secondary-container': '#415381',
+        'light-tertiary': '#883400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4500',
+        'light-on-tertiary-container': '#FFDFD2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E3',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FD',
+        'light-surface-container': '#EDEDF7',
+        'light-surface-container-high': '#E7E7F2',
+        'light-surface-container-highest': '#E1E2EC',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#2E3038',
+        'light-inverse-on-surface': '#F0F0FA',
+        'light-inverse-primary': '#B1C5FF',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D5FD6',
+        'dark-on-primary-container': '#DDE4FF',
+        'dark-secondary': '#B4C5FA',
+        'dark-on-secondary': '#1C2F5A',
+        'dark-secondary-container': '#344572',
+        'dark-on-secondary-container': '#A2B4E8',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#AF4500',
+        'dark-on-tertiary-container': '#FFDFD2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E1E2EC',
+        'dark-surface': '#11131A',
+        'dark-surface-dim': '#11131A',
+        'dark-surface-bright': '#373941',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#32343C',
+        'dark-on-surface': '#E1E2EC',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#E1E2EC',
+        'dark-inverse-on-surface': '#2E3038',
+        'dark-inverse-primary': '#0957CE',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    .clay-card {
+      box-shadow: 0 10px 24px -6px rgba(0, 71, 175, 0.08), 0 2px 6px rgba(25, 27, 35, 0.04), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    }
+    .clay-btn-primary {
+      box-shadow: 0 6px 14px -3px rgba(0, 71, 175, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.28);
+    }
+    .clay-btn-surface {
+      box-shadow: 0 4px 12px -2px rgba(25, 27, 35, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Shared Realtime Analysis Top Window & Toolbar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../01-main-launcher/LabSolutionsMain.html" class="clay-btn-surface inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant hover:text-light-primary" aria-label="Back to LabSolutions Main">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Data Acquisition [Method View] — Paraben_Gradient_LC20.lcm</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Instrument Parameters · Prominence LC-20 (PDA)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-download-method" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="clay-btn-primary inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg">Download</span>
+        </button>
+        <button id="btn-save-method" type="button" class="clay-btn-surface inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg">Save Method</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Left Assistant Bar + Method Parameters 9-Tab Bento View -->
+    <div class="flex-1 flex gap-gutter-lg p-gutter-lg">
+      <!-- Left Assistant Bar (Shell Parity) -->
+      <aside class="w-56 shrink-0 clay-card bg-light-surface-container-lowest rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-gutter-xs">ASSISTANT BAR</p>
+
+          <nav aria-label="Realtime Analysis Assistant Bar" class="flex flex-col gap-gutter-sm">
+            <a href="../03-method-editor/MethodEditor.html" class="clay-btn-primary flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg bg-light-primary text-light-on-primary text-center">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Data Acquisition</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-90">Method 작성 중</span>
+            </a>
+
+            <a href="../04-realtime-batch/RealtimeBatch.html" class="clay-btn-surface flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change text-center group">
+              <span class="material-symbols-outlined text-headline-lg text-light-primary group-hover:text-light-on-primary" aria-hidden="true">table_chart</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Realtime Batch</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-80">연속 시료 Batch 작성</span>
+            </a>
+          </nav>
+        </div>
+
+        <div id="method-toast" class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Method Status</p>
+          <p id="method-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            9개 모듈 탭을 선택해 분석 조건을 설정한 뒤 Download를 누르세요.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Center Instrument Parameters View (9 Requested Tabs) -->
+      <main class="flex-1 flex flex-col gap-gutter-md">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="clay-card bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-lg flex-1">
+          <!-- 9-Tab Bar -->
+          <div role="tablist" aria-label="Instrument Parameters Tabs" class="flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container">
+            <button role="tab" id="tab-acq" aria-selected="true" aria-controls="panel-acq" tabindex="0" class="method-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Data Acquisition</span>
+            </button>
+            <button role="tab" id="tab-timeprog" aria-selected="false" aria-controls="panel-timeprog" tabindex="-1" class="method-tab px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">LC Time Prog.</span>
+            </button>
+            <button role="tab" id="tab-pump" aria-selected="false" aria-controls="panel-pump" tabindex="-1" class="method-tab px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Pump</span>
+            </button>
+            <button role="tab" id="tab-pda" aria-selected="false" aria-controls="panel-pda" tabindex="-1" class="method-tab px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">PDA</span>
+            </button>
+            <button role="tab" id="tab-oven" aria-selected="false" aria-controls="panel-oven" tabindex="-1" class="method-tab px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Column Oven</span>
+            </button>
+            <button role="tab" id="tab-frc" aria-selected="false" aria-controls="panel-frc" tabindex="-1" class="method-tab px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Fraction Collector</span>
+            </button>
+            <button role="tab" id="tab-ctrl" aria-selected="false" aria-controls="panel-ctrl" tabindex="-1" class="method-tab px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Controller</span>
+            </button>
+            <button role="tab" id="tab-sil" aria-selected="false" aria-controls="panel-sil" tabindex="-1" class="method-tab px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Autosampler</span>
+            </button>
+            <button role="tab" id="tab-purge" aria-selected="false" aria-controls="panel-purge" tabindex="-1" class="method-tab px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">AutoPurge</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Data Acquisition -->
+          <div role="tabpanel" id="panel-acq" aria-labelledby="tab-acq" tabindex="0" class="method-panel flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Data Acquisition Parameters</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">LC Stop Time &amp; Sampling Rate</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-lg">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">LC Stop Time (min)</span>
+                <input type="text" value="15.00" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sampling Rate (Hz)</span>
+                <select class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+                  <option>1.5625 Hz (640 ms)</option>
+                  <option selected>6.25 Hz (160 ms)</option>
+                  <option>12.5 Hz (80 ms)</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Acquisition Mode</span>
+                <select class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <option selected>Standard (Single Run)</option>
+                  <option>Auto-Zero at Start</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel 2: LC Time Prog. -->
+          <div role="tabpanel" id="panel-timeprog" aria-labelledby="tab-timeprog" tabindex="0" hidden class="method-panel flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">LC Time Program (Gradient Table)</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pump B Concentration Profile</span>
+            </div>
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Time (min)</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Module</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Command</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Value</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">0.01</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Pumps</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Pump B Conc.</td><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">15.0 %</td></tr>
+                  <tr><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">8.00</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Pumps</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Pump B Conc.</td><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">85.0 %</td></tr>
+                  <tr><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">10.00</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Pumps</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Pump B Conc.</td><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">85.0 %</td></tr>
+                  <tr><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">10.01</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Pumps</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Pump B Conc.</td><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">15.0 %</td></tr>
+                  <tr><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">15.00</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Controller</td><td class="px-gutter-lg py-gutter-sm font-body text-body-md">Stop</td><td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm tabular-nums">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panel 3: Pump -->
+          <div role="tabpanel" id="panel-pump" aria-labelledby="tab-pump" tabindex="0" hidden class="method-panel flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Pump (LC-20AD) Settings</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Binary High-Pressure Gradient</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-lg">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mode</span>
+                <select class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <option>Isocratic Flow</option>
+                  <option selected>Binary Gradient</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Flow (mL/min)</span>
+                <input type="text" value="1.000" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Initial Pump B Conc. (%)</span>
+                <input type="text" value="15.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Max Pressure Limit (MPa)</span>
+                <input type="text" value="35.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Min Pressure Limit (MPa)</span>
+                <input type="text" value="0.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mobile Phase A / B</span>
+                <input type="text" value="0.1% H3PO4 / Acetonitrile" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel 4: PDA -->
+          <div role="tabpanel" id="panel-pda" aria-labelledby="tab-pda" tabindex="0" hidden class="method-panel flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">PDA Detector (SPD-M20A)</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Photodiode Array Spectrum &amp; Channels</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-lg">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Start Wavelength (nm)</span>
+                <input type="text" value="190" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">End Wavelength (nm)</span>
+                <input type="text" value="400" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Lamp</span>
+                <select class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <option selected>D2 (Deuterium)</option>
+                  <option>D2 + W (Tungsten)</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ch1 Monitor Wavelength (nm)</span>
+                <input type="text" value="254" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Slit Width (nm)</span>
+                <select class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+                  <option selected>1.2 nm</option>
+                  <option>8.0 nm</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cell Temp (°C)</span>
+                <input type="text" value="40" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel 5: Column Oven -->
+          <div role="tabpanel" id="panel-oven" aria-labelledby="tab-oven" tabindex="0" hidden class="method-panel flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Column Oven (CTO-20A)</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Thermal Control &amp; Safety Limit</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-lg">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Oven Temperature (°C)</span>
+                <input type="text" value="40.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Max Temperature (°C)</span>
+                <input type="text" value="85.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Column Selection</span>
+                <input type="text" value="Shim-pack VP-ODS (150 x 4.6 mm)" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel 6: Fraction Collector -->
+          <div role="tabpanel" id="panel-frc" aria-labelledby="tab-frc" tabindex="0" hidden class="method-panel flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Fraction Collector (FRC-10A)</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Peak Collection &amp; Vial Rack</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-lg">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Collection Mode</span>
+                <select class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <option selected>Disabled (Analytical Only)</option>
+                  <option>Peak Slope + Level</option>
+                  <option>Time Window</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Initial Vial Number</span>
+                <input type="text" value="1" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Max Vial Volume (mL)</span>
+                <input type="text" value="4.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel 7: Controller -->
+          <div role="tabpanel" id="panel-ctrl" aria-labelledby="tab-ctrl" tabindex="0" hidden class="method-panel flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">System Controller (CBM-20A)</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Relay Outputs &amp; Power Control</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-lg">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Event / Relay 1</span>
+                <select class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <option selected>Start Signal (PDA Sync)</option>
+                  <option>Off</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Power Control</span>
+                <select class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <option selected>Keep Modules Active</option>
+                  <option>Shutdown After Batch</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel 8: Autosampler -->
+          <div role="tabpanel" id="panel-sil" aria-labelledby="tab-sil" tabindex="0" hidden class="method-panel flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Autosampler (SIL-20A)</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Injection, Rinsing &amp; Cooler</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-lg">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rinsing Mode</span>
+                <select class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <option selected>Before and After Aspiration</option>
+                  <option>Before Aspiration</option>
+                  <option>None</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rinsing Volume (µL)</span>
+                <input type="text" value="500" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sample Cooler Temp (°C)</span>
+                <input type="text" value="15.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sampling Speed (µL/sec)</span>
+                <input type="text" value="15.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Needle Stroke (mm)</span>
+                <input type="text" value="52" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel 9: AutoPurge -->
+          <div role="tabpanel" id="panel-purge" aria-labelledby="tab-purge" tabindex="0" hidden class="method-panel flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AutoPurge Sequence</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mobile Phase Line &amp; Autosampler Purge</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-lg">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pump A Purge Time (min)</span>
+                <input type="text" value="3.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pump B Purge Time (min)</span>
+                <input type="text" value="3.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Autosampler Purge (min)</span>
+                <input type="text" value="5.0" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xl py-gutter-sm flex items-center justify-between">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        Method Editor · 9 Hardware Modules Available
+      </p>
+      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+        Flow: 1.000 mL/min · 40.0 °C · PDA 254 nm
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.method-tab');
+      const panels = document.querySelectorAll('.method-panel');
+      const toastText = document.getElementById('method-toast-text');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.className = 'method-tab px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.className = 'method-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change';
+
+          const targetId = tab.getAttribute('aria-controls');
+          panels.forEach(function (p) {
+            p.hidden = p.id !== targetId;
+          });
+        });
+      });
+
+      document.getElementById('btn-download-method').addEventListener('click', function () {
+        toastText.textContent = '메소드 파라미터가 Prominence LC-20 기기로 Download 되었습니다.';
+      });
+      document.getElementById('btn-save-method').addEventListener('click', function () {
+        toastText.textContent = 'Paraben_Gradient_LC20.lcm 파일이 저장되었습니다.';
+      });
+    })();
+  </script>
+
+
+</body></html>

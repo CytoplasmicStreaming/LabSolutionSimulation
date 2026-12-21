@@ -1,0 +1,6 @@
+{
+  "name": "LabSolutions Sim — Prominence LC-20",
+  "description": "Interactive Shimadzu Prominence LC-20 (PDA) HPLC training simulator featuring LabSolutions Main launcher, Realtime Analysis monitor, 9-tab Method Editor, and Realtime Batch sequence runner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

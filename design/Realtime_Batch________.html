@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realtime Batch — Prominence LC-20 Simulator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c12c659a2fa4d83c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#0047AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5FD6',
+        'light-on-primary-container': '#DDE4FF',
+        'light-secondary': '#4C5D8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6C8FD',
+        'light-on-secondary-container': '#415381',
+        'light-tertiary': '#883400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4500',
+        'light-on-tertiary-container': '#FFDFD2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E3',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FD',
+        'light-surface-container': '#EDEDF7',
+        'light-surface-container-high': '#E7E7F2',
+        'light-surface-container-highest': '#E1E2EC',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#2E3038',
+        'light-inverse-on-surface': '#F0F0FA',
+        'light-inverse-primary': '#B1C5FF',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D5FD6',
+        'dark-on-primary-container': '#DDE4FF',
+        'dark-secondary': '#B4C5FA',
+        'dark-on-secondary': '#1C2F5A',
+        'dark-secondary-container': '#344572',
+        'dark-on-secondary-container': '#A2B4E8',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#AF4500',
+        'dark-on-tertiary-container': '#FFDFD2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E1E2EC',
+        'dark-surface': '#11131A',
+        'dark-surface-dim': '#11131A',
+        'dark-surface-bright': '#373941',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#32343C',
+        'dark-on-surface': '#E1E2EC',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#E1E2EC',
+        'dark-inverse-on-surface': '#2E3038',
+        'dark-inverse-primary': '#0957CE',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    .clay-card {
+      box-shadow: 0 10px 24px -6px rgba(0, 71, 175, 0.08), 0 2px 6px rgba(25, 27, 35, 0.04), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    }
+    .clay-btn-primary {
+      box-shadow: 0 6px 14px -3px rgba(0, 71, 175, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.28);
+    }
+    .clay-btn-surface {
+      box-shadow: 0 4px 12px -2px rgba(25, 27, 35, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Shared Realtime Analysis Top Window & Toolbar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../01-main-launcher/LabSolutionsMain.html" class="clay-btn-surface inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant hover:text-light-primary" aria-label="Back to LabSolutions Main">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Realtime Batch — Sequence_LC20.lcb</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sequential Data Acquisition · Prominence LC-20 (PDA)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-add-row" type="button" class="clay-btn-surface inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add Row</span>
+        </button>
+        <button id="btn-start-batch" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="clay-btn-primary inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg">Start Batch</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Left Assistant Bar + Batch Sequence Table -->
+    <div class="flex-1 flex gap-gutter-lg p-gutter-lg">
+      <!-- Left Assistant Bar (Shell Parity) -->
+      <aside class="w-56 shrink-0 clay-card bg-light-surface-container-lowest rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-gutter-xs">ASSISTANT BAR</p>
+
+          <nav aria-label="Realtime Analysis Assistant Bar" class="flex flex-col gap-gutter-sm">
+            <a href="../03-method-editor/MethodEditor.html" class="clay-btn-surface flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change text-center group">
+              <span class="material-symbols-outlined text-headline-lg text-light-primary group-hover:text-light-on-primary" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Data Acquisition</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-80">Method 작성 및 단일 분석</span>
+            </a>
+
+            <a href="../04-realtime-batch/RealtimeBatch.html" class="clay-btn-primary flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg bg-light-primary text-light-on-primary text-center">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">table_chart</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Realtime Batch</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-90">Batch 작성 중</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Batch Status</p>
+          <p id="batch-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            4개 시료가 대기 중입니다. Start Batch로 연속 분석을 시작하세요.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Center Batch Table Card -->
+      <main class="flex-1 flex flex-col gap-gutter-lg">
+        <div class="clay-card bg-light-surface-container-lowest rounded-xl p-gutter-xl flex flex-col gap-gutter-lg flex-1">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Batch Table (연속 시료 분석 시퀀스)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Autosampler Tray 1 · SIL-20A</p>
+            </div>
+            <span id="batch-progress-pill" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Standby (0 / 4)</span>
+            </span>
+          </div>
+
+          <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="w-full overflow-x-auto rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">#</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Vial#</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Sample Name</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Sample Type</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Method File</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Data File</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Inj. Vol (µL)</th>
+                </tr>
+              </thead>
+              <tbody id="batch-tbody" class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">1</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">1</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md">Blank_MeOH</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant">Unknown</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">Paraben_Gradient_LC20.lcm</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">Blank_001.lcd</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">10.0</td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">2</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">2</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md">STD_Paraben_10ppm</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-primary">Standard</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">Paraben_Gradient_LC20.lcm</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">STD_10ppm_002.lcd</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">10.0</td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">3</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">3</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md">Sample_LotA_01</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant">Unknown</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">Paraben_Gradient_LC20.lcm</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">LotA_003.lcd</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">10.0</td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">4</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">4</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md">Sample_LotA_02</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant">Unknown</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">Paraben_Gradient_LC20.lcm</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">LotA_004.lcd</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">10.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xl py-gutter-sm flex items-center justify-between">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        Realtime Batch · SIL-20A Tray Ready
+      </p>
+      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+        Est. Total Time: 60.0 min
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tbody = document.getElementById('batch-tbody');
+      const addRowBtn = document.getElementById('btn-add-row');
+      const startBtn = document.getElementById('btn-start-batch');
+      const statusText = document.getElementById('batch-status-text');
+      const progressPill = document.getElementById('batch-progress-pill').querySelector('span');
+      let rowCount = 4;
+
+      addRowBtn.addEventListener('click', function () {
+        rowCount += 1;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-light-surface-container-low';
+        tr.innerHTML =
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">' + rowCount + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">' + rowCount + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-md">Sample_New_' + rowCount + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant">Unknown</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">Paraben_Gradient_LC20.lcm</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">Sample_00' + rowCount + '.lcd</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">10.0</td>';
+        tbody.appendChild(tr);
+        progressPill.textContent = 'Standby (0 / ' + rowCount + ')';
+      });
+
+      startBtn.addEventListener('click', function () {
+        progressPill.textContent = 'Acquiring (1 / ' + rowCount + ')';
+        statusText.textContent = 'Vial #1 (Blank_MeOH) 시료 주입 및 데이터 획득이 진행 중입니다.';
+      });
+    })();
+  </script>
+
+
+</body></html>
