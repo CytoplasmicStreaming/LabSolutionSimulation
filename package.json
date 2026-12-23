@@ -1,5 +1,5 @@
 {
-  "name": "react-example",
+  "name": "labsolutions-lc20-sim",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -8,15 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "node --check vite.config.js && node --check src/types/lc20.js && node --check src/data/defaults.js && vite build"
+    "lint": "node --check vite.config.js && node --check src/main.js && node --check src/App.js && node --check src/types/lc20.js && node --check src/data/defaults.js && node --check src/utils/dom.js && node --check src/utils/icons.js && node --check src/components/AssistantBar.js && node --check src/components/InstrumentStatusPanel.js && node --check src/components/ChromatogramChart.js && node --check src/components/LabSolutionsMain.js && node --check src/components/RealtimeAnalysis.js && node --check src/components/MethodEditor.js && node --check src/components/RealtimeBatch.js && vite build"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.1",
-    "lucide-react": "^0.546.0",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
     "vite": "^8.3.0",
     "express": "^4.21.2",
     "dotenv": "^17.2.3"

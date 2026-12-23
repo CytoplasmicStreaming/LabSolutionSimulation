@@ -60,6 +60,10 @@
   }
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .clay-card {
   box-shadow:
     0 10px 24px -8px rgba(24, 26, 31, 0.08),
