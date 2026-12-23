@@ -145,8 +145,8 @@ export function createInstrumentStatusPanel({
     pumpState.className = `text-[12px] font-semibold whitespace-nowrap ${
       state.pumpOn ? 'text-[#115E59]' : 'text-[#713F12]'
     }`;
-    pumpVal.textContent = `${liveFlow.toFixed(3)} `;
-    pumpMeta.textContent = `${livePressure.toFixed(1)} MPa · B ${currentPumpB.toFixed(1)}%`;
+    pumpVal.textContent = `${liveFlow.toFixed(4)} `;
+    pumpMeta.textContent = `${livePressure.toFixed(0)} bar · B ${currentPumpB.toFixed(1)}%`;
 
     silState.textContent = state.mode === 'acquiring' ? 'Injecting' : 'Ready';
     silVal.textContent = `${method.sil.coolerTemp.toFixed(1)} `;

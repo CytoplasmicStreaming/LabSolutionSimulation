@@ -2,7 +2,7 @@ import { createLabSolutionsMain } from './components/LabSolutionsMain.js';
 import { createMethodEditor } from './components/MethodEditor.js';
 import { createRealtimeAnalysis } from './components/RealtimeAnalysis.js';
 import { createRealtimeBatch } from './components/RealtimeBatch.js';
-import { DEFAULT_BATCH_ROWS, DEFAULT_METHOD } from './data/defaults.js';
+import { DEFAULT_BATCH_ROWS, DEFAULT_METHOD, normalizeMethod } from './data/defaults.js';
 import { clearChildren } from './utils/dom.js';
 
 /**
@@ -25,9 +25,8 @@ function loadSavedMethod() {
   try {
     const raw = localStorage.getItem(STORAGE_METHOD_KEY);
     if (!raw) return DEFAULT_METHOD;
-    /** @type {MethodParams} */
     const parsed = JSON.parse(raw);
-    if (parsed && parsed.pump && parsed.acq && parsed.pda) return parsed;
+    if (parsed && parsed.pump && parsed.acq && parsed.pda) return normalizeMethod(parsed);
   } catch {
     // Fallback to default method if storage is unreadable
   }

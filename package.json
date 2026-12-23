@@ -1,0 +1,11 @@
+{
+  "name": "labsolutions-lc20-sim",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node -e \"import('node:fs').then(({default:fs})=>{fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('index.html','dist/index.html');fs.copyFileSync('styles.css','dist/styles.css');fs.cpSync('src','dist/src',{recursive:true});console.log('Static build complete: dist/');})\"",
+    "lint": "for f in scripts/dev-server.mjs src/main.js src/App.js src/types/lc20.js src/data/defaults.js src/utils/dom.js src/utils/icons.js src/components/AssistantBar.js src/components/InstrumentStatusPanel.js src/components/ChromatogramChart.js src/components/LabSolutionsMain.js src/components/RealtimeAnalysis.js src/components/MethodEditor.js src/components/RealtimeBatch.js; do node --check \"$f\" || exit 1; done"
+  }
+}

@@ -17,17 +17,24 @@
  * @property {TimeProgramModule} module
  * @property {string} command
  * @property {string} value
+ * @property {string} [comment]
  */
 
 /**
  * @typedef {Object} MethodAcqParams
  * @property {number} stopTime
- * @property {string} samplingRate
- * @property {string} mode
+ * @property {boolean} pdaAcqEnabled
+ * @property {'hz' | 'msec'} samplingMode
+ * @property {number} samplingHz
+ * @property {number} samplingMsec
+ * @property {number} startTime
+ * @property {number} endTime
+ * @property {number} timeConstant
+ * @property {number} maxAcqTime
  */
 
 /**
- * @typedef {'Isocratic Flow' | 'Binary Gradient'} PumpMode
+ * @typedef {'Binary gradient' | 'Isocratic flow' | 'Low pressure gradient' | 'High pressure gradient'} PumpMode
  */
 
 /**
@@ -35,6 +42,11 @@
  * @property {PumpMode} mode
  * @property {number} totalFlow
  * @property {number} initialPumpB
+ * @property {number} pumpBCurve
+ * @property {string} pumpAModel
+ * @property {string} pumpBModel
+ * @property {string} pumpCModel
+ * @property {string} pumpDModel
  * @property {number} maxPressure
  * @property {number} minPressure
  * @property {string} mobilePhase
@@ -42,48 +54,114 @@
 
 /**
  * @typedef {Object} MethodPdaParams
+ * @property {string} model
+ * @property {'D2' | 'D2&W' | 'W'} lamp
  * @property {number} startWavelength
  * @property {number} endWavelength
- * @property {string} lamp
- * @property {number} ch1Wavelength
- * @property {string} slitWidth
+ * @property {boolean} cellTempEnabled
  * @property {number} cellTemp
+ * @property {'1.2' | '8.0'} slitWidth
+ * @property {boolean} refCorrectionEnabled
+ * @property {number} refWavelength
+ * @property {number} refBandwidth
+ * @property {number} ch1Wavelength
  */
 
 /**
  * @typedef {Object} MethodOvenParams
+ * @property {string} model
+ * @property {boolean} enabled
  * @property {number} temperature
  * @property {number} maxTemperature
+ * @property {'On' | 'Off'} readyCheck
  * @property {string} columnName
  */
 
 /**
+ * @typedef {Object} FrcTimeRow
+ * @property {string} id
+ * @property {number} time
+ * @property {string} action
+ * @property {string} value
+ * @property {string} comment
+ */
+
+/**
  * @typedef {Object} MethodFrcParams
+ * @property {string} model
+ * @property {boolean} enabled
+ * @property {string} channel
+ * @property {number} width
+ * @property {number} slope
+ * @property {number} level
+ * @property {number} vialVolume
+ * @property {number} response
  * @property {string} mode
+ * @property {boolean} autoDelayEnabled
+ * @property {number} delayVolume
+ * @property {number} sigDelayVolume
+ * @property {number} pumpFlow
+ * @property {string} rackType
+ * @property {number} numVialY
+ * @property {number} numVialX
+ * @property {number} startVial
+ * @property {number} endVial
  * @property {number} initialVial
  * @property {number} maxVialVolume
+ * @property {FrcTimeRow[]} timeProgram
  */
 
 /**
  * @typedef {Object} MethodCtrlParams
- * @property {string} eventRelay1
- * @property {string} powerControl
+ * @property {string} model
+ * @property {boolean} powerOn
+ * @property {boolean} event1
+ * @property {boolean} event2
+ * @property {boolean} event3
+ * @property {boolean} event4
+ * @property {string} pretreatmentBeginning
+ * @property {number} pretreatmentOverlapTime
+ * @property {string} [eventRelay1]
+ * @property {string} [powerControl]
  */
 
 /**
  * @typedef {Object} MethodSilParams
- * @property {string} rinsingMode
+ * @property {string} model
+ * @property {boolean} enabled
+ * @property {string} sampleRack
  * @property {number} rinsingVolume
- * @property {number} coolerTemp
- * @property {number} samplingSpeed
  * @property {number} needleStroke
+ * @property {number} controlVialNeedleStroke
+ * @property {number} rinsingSpeed
+ * @property {number} samplingSpeed
+ * @property {number} purgeTime
+ * @property {string} rinsingMode
+ * @property {number} rinseDipTime
+ * @property {boolean} coolerTempEnabled
+ * @property {number} coolerTemp
+ * @property {string} rinseMethod
+ * @property {number} rinseTime
+ */
+
+/**
+ * @typedef {Object} PurgeStep
+ * @property {string} mobilePhase
+ * @property {number} time
  */
 
 /**
  * @typedef {Object} MethodPurgeParams
+ * @property {PurgeStep[]} steps
+ * @property {boolean} autosamplerEnabled
+ * @property {number} autosamplerTime
+ * @property {boolean} initConcEnabled
+ * @property {number} initConcTime
+ * @property {number} warmupWaitTime
+ * @property {number} warmupTotalFlow
+ * @property {boolean} activateAfterPurge
  * @property {number} pumpATime
  * @property {number} pumpBTime
- * @property {number} autosamplerTime
  */
 
 /**
