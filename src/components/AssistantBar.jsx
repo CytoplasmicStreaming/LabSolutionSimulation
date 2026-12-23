@@ -1,21 +1,26 @@
-import React from 'react';
 import { Activity, SlidersHorizontal, Table2 } from 'lucide-react';
-import { ScreenId } from '../types/lc20';
 
-interface AssistantBarProps {
-  currentScreen: Exclude<ScreenId, 'main'>;
-  onNavigate: (screen: ScreenId) => void;
-  statusMessage?: string;
-  statusTone?: 'neutral' | 'success' | 'warning' | 'error';
-}
+/**
+ * @typedef {import('../types/lc20.js').ScreenId} ScreenId
+ * @typedef {import('../types/lc20.js').StatusTone} StatusTone
+ */
 
-export const AssistantBar: React.FC<AssistantBarProps> = ({
+/**
+ * @param {{
+ *   currentScreen: Exclude<ScreenId, 'main'>,
+ *   onNavigate: (screen: ScreenId) => void,
+ *   statusMessage?: string,
+ *   statusTone?: StatusTone
+ * }} props
+ */
+export const AssistantBar = ({
   currentScreen,
   onNavigate,
   statusMessage,
   statusTone = 'neutral',
 }) => {
-  const toneClasses: Record<NonNullable<AssistantBarProps['statusTone']>, string> = {
+  /** @type {Record<StatusTone, string>} */
+  const toneClasses = {
     neutral: 'bg-[#F2F3F5] text-[#4B5058]',
     success: 'bg-[#E4F2F0] text-[#115E59]',
     warning: 'bg-[#F7F1E1] text-[#713F12]',

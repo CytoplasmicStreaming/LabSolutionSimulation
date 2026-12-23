@@ -1,21 +1,26 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { ChromatogramPoint, PeakAnnotation } from '../types/lc20';
+import { useMemo, useRef, useState } from 'react';
 
-interface ChromatogramChartProps {
-  points: ChromatogramPoint[];
-  peaks?: PeakAnnotation[];
-  stopTime: number;
-  showGradient?: boolean;
-  showPeakLabels?: boolean;
-  heightClass?: string;
-  currentTime?: number | null;
-  ariaLabel?: string;
-  leftMeta?: string;
-  rightMeta?: string;
-  rightMetaTone?: 'neutral' | 'success' | 'warning';
-}
+/**
+ * @typedef {import('../types/lc20.js').ChromatogramPoint} ChromatogramPoint
+ * @typedef {import('../types/lc20.js').PeakAnnotation} PeakAnnotation
+ */
 
-export const ChromatogramChart: React.FC<ChromatogramChartProps> = ({
+/**
+ * @param {{
+ *   points: ChromatogramPoint[],
+ *   peaks?: PeakAnnotation[],
+ *   stopTime: number,
+ *   showGradient?: boolean,
+ *   showPeakLabels?: boolean,
+ *   heightClass?: string,
+ *   currentTime?: number | null,
+ *   ariaLabel?: string,
+ *   leftMeta?: string,
+ *   rightMeta?: string,
+ *   rightMetaTone?: 'neutral' | 'success' | 'warning'
+ * }} props
+ */
+export const ChromatogramChart = ({
   points,
   peaks = [],
   stopTime,
@@ -28,8 +33,10 @@ export const ChromatogramChart: React.FC<ChromatogramChartProps> = ({
   rightMeta,
   rightMetaTone = 'neutral',
 }) => {
-  const svgRef = useRef<SVGSVGElement | null>(null);
-  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  /** @type {import('react').MutableRefObject<SVGSVGElement | null>} */
+  const svgRef = useRef(null);
+  /** @type {[number | null, import('react').Dispatch<import('react').SetStateAction<number | null>>]} */
+  const [hoverIdx, setHoverIdx] = useState(null);
 
   const width = 820;
   const height = 240;
@@ -45,10 +52,13 @@ export const ChromatogramChart: React.FC<ChromatogramChartProps> = ({
     const computedMaxY = Math.max(120, Math.ceil((peakSignal * 1.15) / 20) * 20);
     const safeStop = Math.max(1, stopTime);
 
-    const toX = (t: number) => padLeft + (Math.min(safeStop, Math.max(0, t)) / safeStop) * plotW;
-    const toY = (sig: number) =>
+    /** @param {number} t */
+    const toX = (t) => padLeft + (Math.min(safeStop, Math.max(0, t)) / safeStop) * plotW;
+    /** @param {number} sig */
+    const toY = (sig) =>
       padTop + plotH - (Math.min(computedMaxY, Math.max(0, sig)) / computedMaxY) * plotH;
-    const toGradY = (b: number) => padTop + plotH - (Math.min(100, Math.max(0, b)) / 100) * plotH;
+    /** @param {number} b */
+    const toGradY = (b) => padTop + plotH - (Math.min(100, Math.max(0, b)) / 100) * plotH;
 
     let sigPath = '';
     let aPath = '';
@@ -84,12 +94,15 @@ export const ChromatogramChart: React.FC<ChromatogramChartProps> = ({
     };
   }, [points, stopTime, plotW, plotH, showGradient]);
 
-  const toX = (t: number) =>
+  /** @param {number} t */
+  const toX = (t) =>
     padLeft + (Math.min(Math.max(1, stopTime), Math.max(0, t)) / Math.max(1, stopTime)) * plotW;
-  const toY = (sig: number) =>
+  /** @param {number} sig */
+  const toY = (sig) =>
     padTop + plotH - (Math.min(maxY, Math.max(0, sig)) / maxY) * plotH;
 
-  const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+  /** @param {import('react').MouseEvent<SVGSVGElement>} e */
+  const handleMouseMove = (e) => {
     if (!svgRef.current || points.length === 0) return;
     const rect = svgRef.current.getBoundingClientRect();
     const relX = ((e.clientX - rect.left) / rect.width) * width;

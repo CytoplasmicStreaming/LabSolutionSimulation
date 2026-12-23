@@ -1,25 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { LabSolutionsMain } from './components/LabSolutionsMain';
-import { MethodEditor } from './components/MethodEditor';
-import { RealtimeAnalysis } from './components/RealtimeAnalysis';
-import { RealtimeBatch } from './components/RealtimeBatch';
-import { DEFAULT_BATCH_ROWS, DEFAULT_METHOD } from './data/defaults';
-import {
-  BatchRow,
-  InstrumentState,
-  MethodParams,
-  MethodTabId,
-  ScreenId,
-} from './types/lc20';
+import { LabSolutionsMain } from './components/LabSolutionsMain.jsx';
+import { MethodEditor } from './components/MethodEditor.jsx';
+import { RealtimeAnalysis } from './components/RealtimeAnalysis.jsx';
+import { RealtimeBatch } from './components/RealtimeBatch.jsx';
+import { DEFAULT_BATCH_ROWS, DEFAULT_METHOD } from './data/defaults.js';
+
+/**
+ * @typedef {import('./types/lc20.js').BatchRow} BatchRow
+ * @typedef {import('./types/lc20.js').InstrumentState} InstrumentState
+ * @typedef {import('./types/lc20.js').MethodParams} MethodParams
+ * @typedef {import('./types/lc20.js').MethodTabId} MethodTabId
+ * @typedef {import('./types/lc20.js').ScreenId} ScreenId
+ * @typedef {import('./types/lc20.js').StatusTone} StatusTone
+ */
 
 const STORAGE_METHOD_KEY = 'lc20_saved_method_v1';
 const STORAGE_BATCH_KEY = 'lc20_batch_rows_v1';
 
-function loadSavedMethod(): MethodParams {
+/**
+ * Load the persisted method configuration from localStorage.
+ * @returns {MethodParams}
+ */
+function loadSavedMethod() {
   try {
     const raw = localStorage.getItem(STORAGE_METHOD_KEY);
     if (!raw) return DEFAULT_METHOD;
-    const parsed = JSON.parse(raw) as MethodParams;
+    /** @type {MethodParams} */
+    const parsed = JSON.parse(raw);
     if (parsed && parsed.pump && parsed.acq && parsed.pda) return parsed;
   } catch {
     // Fallback to default method if storage is unreadable
@@ -27,11 +34,16 @@ function loadSavedMethod(): MethodParams {
   return DEFAULT_METHOD;
 }
 
-function loadSavedBatch(): BatchRow[] {
+/**
+ * Load the persisted batch rows from localStorage.
+ * @returns {BatchRow[]}
+ */
+function loadSavedBatch() {
   try {
     const raw = localStorage.getItem(STORAGE_BATCH_KEY);
     if (!raw) return DEFAULT_BATCH_ROWS;
-    const parsed = JSON.parse(raw) as BatchRow[];
+    /** @type {BatchRow[]} */
+    const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
       return parsed.map((row) => ({ ...row, status: 'pending' }));
     }
@@ -42,25 +54,27 @@ function loadSavedBatch(): BatchRow[] {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState<ScreenId>('main');
-  const [methodTab, setMethodTab] = useState<MethodTabId>('acq');
+  /** @type {[ScreenId, import('react').Dispatch<import('react').SetStateAction<ScreenId>>]} */
+  const [screen, setScreen] = useState('main');
+  /** @type {[MethodTabId, import('react').Dispatch<import('react').SetStateAction<MethodTabId>>]} */
+  const [methodTab, setMethodTab] = useState('acq');
 
-  // Active downloaded method controlling the simulated LC-20 hardware
-  const [activeMethod, setActiveMethod] = useState<MethodParams>(() => loadSavedMethod());
-  // Draft method currently being edited in Method Editor
-  const [draftMethod, setDraftMethod] = useState<MethodParams>(() => loadSavedMethod());
+  /** @type {[MethodParams, import('react').Dispatch<import('react').SetStateAction<MethodParams>>]} */
+  const [activeMethod, setActiveMethod] = useState(() => loadSavedMethod());
+  /** @type {[MethodParams, import('react').Dispatch<import('react').SetStateAction<MethodParams>>]} */
+  const [draftMethod, setDraftMethod] = useState(() => loadSavedMethod());
 
-  const [methodStatus, setMethodStatus] = useState<{
-    message?: string;
-    tone: 'neutral' | 'success' | 'warning' | 'error';
-  }>({
+  /** @type {[{ message?: string, tone: StatusTone }, import('react').Dispatch<import('react').SetStateAction<{ message?: string, tone: StatusTone }>>]} */
+  const [methodStatus, setMethodStatus] = useState({
     message: undefined,
     tone: 'neutral',
   });
 
-  const [batchRows, setBatchRows] = useState<BatchRow[]>(() => loadSavedBatch());
+  /** @type {[BatchRow[], import('react').Dispatch<import('react').SetStateAction<BatchRow[]>>]} */
+  const [batchRows, setBatchRows] = useState(() => loadSavedBatch());
 
-  const [instrument, setInstrument] = useState<InstrumentState>({
+  /** @type {[InstrumentState, import('react').Dispatch<import('react').SetStateAction<InstrumentState>>]} */
+  const [instrument, setInstrument] = useState({
     pumpOn: true,
     ovenOn: true,
     lampOn: true,
@@ -109,7 +123,7 @@ export default function App() {
   // Unified simulation timer for Single Run, Batch Sequence, and AutoPurge
   useEffect(() => {
     if (instrument.mode === 'acquiring') {
-      if (instrument.batchRunning && instrument.batchPaused) return;
+      if (instrument.batchRunning && instrument.batchPaused) return undefined;
       const tickMs = 80;
       const runDurationSec = instrument.batchRunning ? 4.2 : 5.5;
 
@@ -213,7 +227,11 @@ export default function App() {
     return undefined;
   }, [instrument.mode, instrument.batchRunning, instrument.batchPaused]);
 
-  const handleNavigate = (target: ScreenId, initialMethodTab?: MethodTabId) => {
+  /**
+   * @param {ScreenId} target
+   * @param {MethodTabId} [initialMethodTab]
+   */
+  const handleNavigate = (target, initialMethodTab) => {
     setScreen(target);
     if (target === 'method' && initialMethodTab) {
       setMethodTab(initialMethodTab);
@@ -349,9 +367,10 @@ export default function App() {
 
   const handleStartBatch = () => {
     const hasPending = batchRows.some((r) => r.status !== 'completed');
+    /** @type {BatchRow[]} */
     const sourceRows = hasPending
       ? batchRows
-      : batchRows.map((r) => ({ ...r, status: 'pending' as const }));
+      : batchRows.map((r) => ({ ...r, status: 'pending' }));
 
     const firstRow = sourceRows.find((r) => r.status !== 'completed');
     if (!firstRow) return;

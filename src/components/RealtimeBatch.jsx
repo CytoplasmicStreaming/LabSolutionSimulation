@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -11,34 +11,36 @@ import {
   Square,
   Trash2,
 } from 'lucide-react';
-import { generateChromatogram } from '../data/defaults';
-import {
-  BatchRow,
-  InstrumentState,
-  MethodParams,
-  SampleType,
-  ScreenId,
-} from '../types/lc20';
-import { AssistantBar } from './AssistantBar';
-import { ChromatogramChart } from './ChromatogramChart';
-import { InstrumentStatusPanel } from './InstrumentStatusPanel';
+import { generateChromatogram } from '../data/defaults.js';
+import { AssistantBar } from './AssistantBar.jsx';
+import { ChromatogramChart } from './ChromatogramChart.jsx';
+import { InstrumentStatusPanel } from './InstrumentStatusPanel.jsx';
 
-interface RealtimeBatchProps {
-  onNavigate: (screen: ScreenId) => void;
-  activeMethod: MethodParams;
-  rows: BatchRow[];
-  onChangeRows: (next: BatchRow[]) => void;
-  instrument: InstrumentState;
-  onTogglePump: () => void;
-  onToggleOven: () => void;
-  onStartBatch: () => void;
-  onPauseBatch: () => void;
-  onResumeBatch: () => void;
-  onStopBatch: () => void;
-  onResetBatchStatuses: () => void;
-}
+/**
+ * @typedef {import('../types/lc20.js').BatchRow} BatchRow
+ * @typedef {import('../types/lc20.js').InstrumentState} InstrumentState
+ * @typedef {import('../types/lc20.js').MethodParams} MethodParams
+ * @typedef {import('../types/lc20.js').SampleType} SampleType
+ * @typedef {import('../types/lc20.js').ScreenId} ScreenId
+ */
 
-export const RealtimeBatch: React.FC<RealtimeBatchProps> = ({
+/**
+ * @param {{
+ *   onNavigate: (screen: ScreenId) => void,
+ *   activeMethod: MethodParams,
+ *   rows: BatchRow[],
+ *   onChangeRows: (next: BatchRow[]) => void,
+ *   instrument: InstrumentState,
+ *   onTogglePump: () => void,
+ *   onToggleOven: () => void,
+ *   onStartBatch: () => void,
+ *   onPauseBatch: () => void,
+ *   onResumeBatch: () => void,
+ *   onStopBatch: () => void,
+ *   onResetBatchStatuses: () => void
+ * }} props
+ */
+export const RealtimeBatch = ({
   onNavigate,
   activeMethod,
   rows,
@@ -52,7 +54,8 @@ export const RealtimeBatch: React.FC<RealtimeBatchProps> = ({
   onStopBatch,
   onResetBatchStatuses,
 }) => {
-  const [selectedId, setSelectedId] = useState<string | null>(rows[0]?.id ?? null);
+  /** @type {[string | null, import('react').Dispatch<import('react').SetStateAction<string | null>>]} */
+  const [selectedId, setSelectedId] = useState(rows[0]?.id ?? null);
 
   const completedCount = rows.filter((r) => r.status === 'completed').length;
   const activeIdx = rows.findIndex((r) => r.id === instrument.activeBatchRowId);
@@ -79,7 +82,8 @@ export const RealtimeBatch: React.FC<RealtimeBatchProps> = ({
   const addRow = () => {
     const nextNum = rows.length + 1;
     const maxVial = rows.reduce((m, r) => Math.max(m, r.vial), 0);
-    const newRow: BatchRow = {
+    /** @type {BatchRow} */
+    const newRow = {
       id: `row-${Date.now()}`,
       vial: maxVial + 1,
       sampleName: `Sample_New_${nextNum}`,
@@ -93,19 +97,26 @@ export const RealtimeBatch: React.FC<RealtimeBatchProps> = ({
     setSelectedId(newRow.id);
   };
 
-  const updateRow = (id: string, patch: Partial<BatchRow>) => {
+  /**
+   * @param {string} id
+   * @param {Partial<BatchRow>} patch
+   */
+  const updateRow = (id, patch) => {
     onChangeRows(rows.map((r) => (r.id === id ? { ...r, ...patch } : r)));
   };
 
-  const deleteRow = (id: string) => {
+  /** @param {string} id */
+  const deleteRow = (id) => {
     const next = rows.filter((r) => r.id !== id);
     onChangeRows(next);
     if (selectedId === id) setSelectedId(next[0]?.id ?? null);
   };
 
-  const duplicateRow = (row: BatchRow) => {
+  /** @param {BatchRow} row */
+  const duplicateRow = (row) => {
     const idx = rows.findIndex((r) => r.id === row.id);
-    const copy: BatchRow = {
+    /** @type {BatchRow} */
+    const copy = {
       ...row,
       id: `row-${Date.now()}`,
       vial: row.vial + 1,
@@ -119,7 +130,11 @@ export const RealtimeBatch: React.FC<RealtimeBatchProps> = ({
     setSelectedId(copy.id);
   };
 
-  const moveRow = (id: string, dir: -1 | 1) => {
+  /**
+   * @param {string} id
+   * @param {-1 | 1} dir
+   */
+  const moveRow = (id, dir) => {
     const idx = rows.findIndex((r) => r.id === id);
     const target = idx + dir;
     if (idx < 0 || target < 0 || target >= rows.length) return;
@@ -370,7 +385,7 @@ export const RealtimeBatch: React.FC<RealtimeBatchProps> = ({
                               onClick={(e) => e.stopPropagation()}
                               onChange={(e) =>
                                 updateRow(row.id, {
-                                  sampleType: e.target.value as SampleType,
+                                  sampleType: /** @type {SampleType} */ (e.target.value),
                                 })
                               }
                               className={`px-2 py-1 rounded-[8px] bg-transparent border border-transparent hover:border-[#CFD3DA] focus:bg-white focus:border-[#1F2329] text-[12px] font-semibold focus:outline-none ${

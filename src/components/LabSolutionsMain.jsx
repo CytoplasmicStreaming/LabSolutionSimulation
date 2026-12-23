@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
   BarChart3,
@@ -13,27 +13,34 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { InstrumentState, MethodParams, MethodTabId, ScreenId } from '../types/lc20';
-import { InstrumentStatusPanel } from './InstrumentStatusPanel';
+import { InstrumentStatusPanel } from './InstrumentStatusPanel.jsx';
 
-interface LabSolutionsMainProps {
-  onNavigate: (screen: ScreenId, initialMethodTab?: MethodTabId) => void;
-  activeMethod: MethodParams;
-  instrument: InstrumentState;
-  onTogglePump: () => void;
-  onToggleOven: () => void;
-}
+/**
+ * @typedef {import('../types/lc20.js').InstrumentState} InstrumentState
+ * @typedef {import('../types/lc20.js').MethodParams} MethodParams
+ * @typedef {import('../types/lc20.js').MethodTabId} MethodTabId
+ * @typedef {import('../types/lc20.js').ScreenId} ScreenId
+ * @typedef {'all' | 'instruments' | 'postrun'} FilterCategory
+ */
 
-type FilterCategory = 'all' | 'instruments' | 'postrun';
-
-export const LabSolutionsMain: React.FC<LabSolutionsMainProps> = ({
+/**
+ * @param {{
+ *   onNavigate: (screen: ScreenId, initialMethodTab?: MethodTabId) => void,
+ *   activeMethod: MethodParams,
+ *   instrument: InstrumentState,
+ *   onTogglePump: () => void,
+ *   onToggleOven: () => void
+ * }} props
+ */
+export const LabSolutionsMain = ({
   onNavigate,
   activeMethod,
   instrument,
   onTogglePump,
   onToggleOven,
 }) => {
-  const [filter, setFilter] = useState<FilterCategory>('all');
+  /** @type {[FilterCategory, import('react').Dispatch<import('react').SetStateAction<FilterCategory>>]} */
+  const [filter, setFilter] = useState('all');
   const [postrunOpen, setPostrunOpen] = useState(false);
 
   const showPda = filter === 'all' || filter === 'instruments';

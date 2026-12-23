@@ -1,13 +1,15 @@
-import {
-  BatchRow,
-  ChromatogramPoint,
-  MethodParams,
-  PeakAnnotation,
-  SampleType,
-  TimeProgramRow,
-} from '../types/lc20';
+/**
+ * @typedef {import('../types/lc20.js').BatchRow} BatchRow
+ * @typedef {import('../types/lc20.js').ChromatogramPoint} ChromatogramPoint
+ * @typedef {import('../types/lc20.js').MethodParams} MethodParams
+ * @typedef {import('../types/lc20.js').PeakAnnotation} PeakAnnotation
+ * @typedef {import('../types/lc20.js').SampleType} SampleType
+ * @typedef {import('../types/lc20.js').TimeProgramRow} TimeProgramRow
+ * @typedef {import('../types/lc20.js').PumpMode} PumpMode
+ */
 
-export const DEFAULT_METHOD: MethodParams = {
+/** @type {MethodParams} */
+export const DEFAULT_METHOD = {
   fileName: 'Paraben_Gradient_LC20.lcm',
   acq: {
     stopTime: 15.0,
@@ -65,7 +67,8 @@ export const DEFAULT_METHOD: MethodParams = {
   },
 };
 
-export const DEFAULT_BATCH_ROWS: BatchRow[] = [
+/** @type {BatchRow[]} */
+export const DEFAULT_BATCH_ROWS = [
   {
     id: 'row-1',
     vial: 1,
@@ -108,19 +111,27 @@ export const DEFAULT_BATCH_ROWS: BatchRow[] = [
   },
 ];
 
-function parseNumericPercent(raw: string): number | null {
+/**
+ * Parse a percentage value from a time program string.
+ * @param {string} raw
+ * @returns {number | null}
+ */
+function parseNumericPercent(raw) {
   const cleaned = raw.replace(/[^0-9.-]/g, '');
   if (!cleaned) return null;
   const num = Number(cleaned);
   return Number.isFinite(num) ? Math.max(0, Math.min(100, num)) : null;
 }
 
-export function getGradientProfile(
-  timeProgram: TimeProgramRow[],
-  initialPumpB: number,
-  mode: MethodParams['pump']['mode'],
-  stopTime: number
-): Array<{ time: number; pumpB: number }> {
+/**
+ * Build the gradient concentration profile (%B vs time).
+ * @param {TimeProgramRow[]} timeProgram
+ * @param {number} initialPumpB
+ * @param {PumpMode} mode
+ * @param {number} stopTime
+ * @returns {Array<{ time: number, pumpB: number }>}
+ */
+export function getGradientProfile(timeProgram, initialPumpB, mode, stopTime) {
   if (mode === 'Isocratic Flow') {
     return [
       { time: 0, pumpB: initialPumpB },
@@ -143,7 +154,8 @@ export function getGradientProfile(
     ];
   }
 
-  const points: Array<{ time: number; pumpB: number }> = [];
+  /** @type {Array<{ time: number, pumpB: number }>} */
+  const points = [];
   if (pumpEvents[0].time > 0) {
     points.push({ time: 0, pumpB: initialPumpB });
   }
@@ -156,10 +168,13 @@ export function getGradientProfile(
   return points;
 }
 
-export function samplePumpBAtTime(
-  profile: Array<{ time: number; pumpB: number }>,
-  t: number
-): number {
+/**
+ * Interpolate Pump B% concentration at a given run time.
+ * @param {Array<{ time: number, pumpB: number }>} profile
+ * @param {number} t
+ * @returns {number}
+ */
+export function samplePumpBAtTime(profile, t) {
   if (profile.length === 0) return 15;
   if (t <= profile[0].time) return profile[0].pumpB;
   for (let i = 1; i < profile.length; i++) {
@@ -175,7 +190,14 @@ export function samplePumpBAtTime(
   return profile[profile.length - 1].pumpB;
 }
 
-export function computeSimulatedPressure(method: MethodParams, pumpOn: boolean, pumpB: number): number {
+/**
+ * Compute simulated system backpressure in MPa.
+ * @param {MethodParams} method
+ * @param {boolean} pumpOn
+ * @param {number} pumpB
+ * @returns {number}
+ */
+export function computeSimulatedPressure(method, pumpOn, pumpB) {
   if (!pumpOn || method.pump.totalFlow <= 0) return 0.0;
   // Realistic acetonitrile/water viscosity curve peaks around ~30-40% B
   const viscosityFactor = 1.0 + 0.14 * Math.sin((Math.min(100, pumpB) / 100) * Math.PI);
@@ -185,20 +207,35 @@ export function computeSimulatedPressure(method: MethodParams, pumpOn: boolean, 
   return Math.max(0.2, Math.min(method.pump.maxPressure + 2, Number(raw.toFixed(1))));
 }
 
-function deterministicNoise(t: number, seed: number): number {
+/**
+ * Generate deterministic baseline noise.
+ * @param {number} t
+ * @param {number} seed
+ * @returns {number}
+ */
+function deterministicNoise(t, seed) {
   return (
     Math.sin(t * 23.7 + seed * 3.1) * 0.25 +
     Math.cos(t * 51.3 + seed * 1.7) * 0.14
   );
 }
 
+/**
+ * Simulate an HPLC chromatogram responsive to flow rate, oven temp, wavelength, and injection volume.
+ * @param {MethodParams} method
+ * @param {SampleType} [sampleType='Standard']
+ * @param {number} [injVol=10.0]
+ * @param {number} [sampleSeed=1]
+ * @param {number} [maxTime]
+ * @returns {{ points: ChromatogramPoint[], peaks: PeakAnnotation[] }}
+ */
 export function generateChromatogram(
-  method: MethodParams,
-  sampleType: SampleType = 'Standard',
+  method,
+  sampleType = 'Standard',
   injVol = 10.0,
   sampleSeed = 1,
-  maxTime?: number
-): { points: ChromatogramPoint[]; peaks: PeakAnnotation[] } {
+  maxTime
+) {
   const stopTime = Math.max(2, method.acq.stopTime || 15);
   const limitTime = maxTime !== undefined ? Math.min(stopTime, maxTime) : stopTime;
   const profile = getGradientProfile(
@@ -220,12 +257,8 @@ export function generateChromatogram(
   // Injection volume scales peak height linearly around 10 µL reference
   const volFactor = Math.max(0.1, injVol / 10.0);
 
-  const basePeaks: Array<{
-    name: string;
-    rt: number;
-    height: number;
-    sigma: number;
-  }> = [];
+  /** @type {Array<{ name: string, rt: number, height: number, sigma: number }>} */
+  const basePeaks = [];
 
   if (sampleType === 'Blank') {
     basePeaks.push({ name: 'Solvent Front', rt: 1.42 * rtFactor, height: 8, sigma: 0.11 });
@@ -235,7 +268,7 @@ export function generateChromatogram(
         ? 1.0
         : sampleType === 'QC'
         ? 0.88
-        : 0.65 + ((sampleSeed % 4) * 0.14);
+        : 0.65 + (sampleSeed % 4) * 0.14;
 
     basePeaks.push(
       { name: 'Methylparaben', rt: 2.85 * rtFactor, height: 74 * concScale, sigma: 0.14 },
@@ -255,7 +288,8 @@ export function generateChromatogram(
     .filter((p) => p.rt <= stopTime + 0.3);
 
   const steps = Math.max(60, Math.min(360, Math.round((limitTime / stopTime) * 260)));
-  const points: ChromatogramPoint[] = [];
+  /** @type {ChromatogramPoint[]} */
+  const points = [];
 
   for (let i = 0; i <= steps; i++) {
     const t = steps === 0 ? 0 : (i / steps) * limitTime;
@@ -275,7 +309,8 @@ export function generateChromatogram(
     });
   }
 
-  const annotations: PeakAnnotation[] = scaledPeaks
+  /** @type {PeakAnnotation[]} */
+  const annotations = scaledPeaks
     .filter((p) => p.rt <= limitTime && p.height >= 10)
     .map((p) => ({
       name: p.name,
@@ -286,16 +321,23 @@ export function generateChromatogram(
   return { points, peaks: annotations };
 }
 
-export function generatePreviewBaseline(method: MethodParams): {
-  points: ChromatogramPoint[];
-  peaks: PeakAnnotation[];
-} {
-  // Mirrors the crisp baseline + reference preview peaks from the Stitch Realtime Analysis SVG
+/**
+ * Generate the baseline preview chromatogram for the Realtime Analysis view.
+ * @param {MethodParams} method
+ * @returns {{ points: ChromatogramPoint[], peaks: PeakAnnotation[] }}
+ */
+export function generatePreviewBaseline(method) {
   return generateChromatogram(method, 'Standard', 9.0, 2);
 }
 
-export function validateMethod(method: MethodParams): string[] {
-  const warnings: string[] = [];
+/**
+ * Validate method parameters and return localized warning messages.
+ * @param {MethodParams} method
+ * @returns {string[]}
+ */
+export function validateMethod(method) {
+  /** @type {string[]} */
+  const warnings = [];
   if (method.acq.stopTime <= 0) warnings.push('LC Stop Time은 0보다 커야 합니다.');
   if (method.pump.totalFlow <= 0 || method.pump.totalFlow > 5) {
     warnings.push('Total Flow는 0.01–5.00 mL/min 범위로 설정하세요.');

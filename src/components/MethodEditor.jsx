@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import {
   AlertTriangle,
   Download,
@@ -9,37 +9,23 @@ import {
   Save,
   Trash2,
 } from 'lucide-react';
-import { getGradientProfile, validateMethod } from '../data/defaults';
-import {
-  InstrumentState,
-  MethodParams,
-  MethodTabId,
-  ScreenId,
-  TimeProgramRow,
-} from '../types/lc20';
-import { AssistantBar } from './AssistantBar';
-import { InstrumentStatusPanel } from './InstrumentStatusPanel';
+import { getGradientProfile, validateMethod } from '../data/defaults.js';
+import { AssistantBar } from './AssistantBar.jsx';
+import { InstrumentStatusPanel } from './InstrumentStatusPanel.jsx';
 
-interface MethodEditorProps {
-  onNavigate: (screen: ScreenId) => void;
-  draftMethod: MethodParams;
-  activeMethod: MethodParams;
-  onChangeDraft: (next: MethodParams) => void;
-  activeTab: MethodTabId;
-  onChangeTab: (tab: MethodTabId) => void;
-  isDirty: boolean;
-  statusMessage?: string;
-  statusTone: 'neutral' | 'success' | 'warning' | 'error';
-  onDownload: () => void;
-  onSave: () => void;
-  onResetDefaults: () => void;
-  instrument: InstrumentState;
-  onTogglePump: () => void;
-  onToggleOven: () => void;
-  onStartAutoPurge: () => void;
-}
+/**
+ * @typedef {import('../types/lc20.js').InstrumentState} InstrumentState
+ * @typedef {import('../types/lc20.js').MethodParams} MethodParams
+ * @typedef {import('../types/lc20.js').MethodTabId} MethodTabId
+ * @typedef {import('../types/lc20.js').PumpMode} PumpMode
+ * @typedef {import('../types/lc20.js').ScreenId} ScreenId
+ * @typedef {import('../types/lc20.js').StatusTone} StatusTone
+ * @typedef {import('../types/lc20.js').TimeProgramModule} TimeProgramModule
+ * @typedef {import('../types/lc20.js').TimeProgramRow} TimeProgramRow
+ */
 
-const METHOD_TABS: Array<{ id: MethodTabId; label: string }> = [
+/** @type {Array<{ id: MethodTabId, label: string }>} */
+const METHOD_TABS = [
   { id: 'acq', label: 'Data Acquisition' },
   { id: 'timeprog', label: 'LC Time Prog.' },
   { id: 'pump', label: 'Pump' },
@@ -51,7 +37,27 @@ const METHOD_TABS: Array<{ id: MethodTabId; label: string }> = [
   { id: 'purge', label: 'AutoPurge' },
 ];
 
-export const MethodEditor: React.FC<MethodEditorProps> = ({
+/**
+ * @param {{
+ *   onNavigate: (screen: ScreenId) => void,
+ *   draftMethod: MethodParams,
+ *   activeMethod: MethodParams,
+ *   onChangeDraft: (next: MethodParams) => void,
+ *   activeTab: MethodTabId,
+ *   onChangeTab: (tab: MethodTabId) => void,
+ *   isDirty: boolean,
+ *   statusMessage?: string,
+ *   statusTone: StatusTone,
+ *   onDownload: () => void,
+ *   onSave: () => void,
+ *   onResetDefaults: () => void,
+ *   instrument: InstrumentState,
+ *   onTogglePump: () => void,
+ *   onToggleOven: () => void,
+ *   onStartAutoPurge: () => void
+ * }} props
+ */
+export const MethodEditor = ({
   onNavigate,
   draftMethod,
   activeMethod,
@@ -69,7 +75,8 @@ export const MethodEditor: React.FC<MethodEditorProps> = ({
   onToggleOven,
   onStartAutoPurge,
 }) => {
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  /** @type {import('react').MutableRefObject<Array<HTMLButtonElement | null>>} */
+  const tabRefs = useRef([]);
   const warnings = useMemo(() => validateMethod(draftMethod), [draftMethod]);
 
   const gradientProfile = useMemo(
@@ -83,8 +90,13 @@ export const MethodEditor: React.FC<MethodEditorProps> = ({
     [draftMethod]
   );
 
-  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
-    let nextIdx: number | null = null;
+  /**
+   * @param {import('react').KeyboardEvent} e
+   * @param {number} idx
+   */
+  const handleTabKeyDown = (e, idx) => {
+    /** @type {number | null} */
+    let nextIdx = null;
     if (e.key === 'ArrowRight') nextIdx = (idx + 1) % METHOD_TABS.length;
     else if (e.key === 'ArrowLeft')
       nextIdx = (idx - 1 + METHOD_TABS.length) % METHOD_TABS.length;
@@ -98,7 +110,11 @@ export const MethodEditor: React.FC<MethodEditorProps> = ({
     }
   };
 
-  const updateTimeRow = (id: string, patch: Partial<TimeProgramRow>) => {
+  /**
+   * @param {string} id
+   * @param {Partial<TimeProgramRow>} patch
+   */
+  const updateTimeRow = (id, patch) => {
     onChangeDraft({
       ...draftMethod,
       timeProgram: draftMethod.timeProgram.map((r) =>
@@ -112,7 +128,8 @@ export const MethodEditor: React.FC<MethodEditorProps> = ({
       draftMethod.timeProgram.length > 0
         ? Math.max(...draftMethod.timeProgram.map((r) => r.time))
         : 0;
-    const newRow: TimeProgramRow = {
+    /** @type {TimeProgramRow} */
+    const newRow = {
       id: `tp-${Date.now()}`,
       time: Number(Math.min(draftMethod.acq.stopTime, lastTime + 1).toFixed(2)),
       module: 'Pumps',
@@ -125,7 +142,8 @@ export const MethodEditor: React.FC<MethodEditorProps> = ({
     });
   };
 
-  const deleteTimeRow = (id: string) => {
+  /** @param {string} id */
+  const deleteTimeRow = (id) => {
     onChangeDraft({
       ...draftMethod,
       timeProgram: draftMethod.timeProgram.filter((r) => r.id !== id),
@@ -386,7 +404,7 @@ export const MethodEditor: React.FC<MethodEditorProps> = ({
                               value={row.module}
                               onChange={(e) =>
                                 updateTimeRow(row.id, {
-                                  module: e.target.value as TimeProgramRow['module'],
+                                  module: /** @type {TimeProgramModule} */ (e.target.value),
                                 })
                               }
                               className="px-2 py-1 rounded-[8px] bg-[#F2F3F5] border border-[#CFD3DA] text-[13px]"
@@ -502,7 +520,7 @@ export const MethodEditor: React.FC<MethodEditorProps> = ({
                           ...draftMethod,
                           pump: {
                             ...draftMethod.pump,
-                            mode: e.target.value as MethodParams['pump']['mode'],
+                            mode: /** @type {PumpMode} */ (e.target.value),
                           },
                         })
                       }

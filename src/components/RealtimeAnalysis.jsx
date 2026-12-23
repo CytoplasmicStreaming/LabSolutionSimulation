@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Home,
   ListChecks,
@@ -7,24 +7,31 @@ import {
   SlidersHorizontal,
   Square,
 } from 'lucide-react';
-import { generateChromatogram, generatePreviewBaseline } from '../data/defaults';
-import { InstrumentState, MethodParams, MethodTabId, ScreenId } from '../types/lc20';
-import { AssistantBar } from './AssistantBar';
-import { ChromatogramChart } from './ChromatogramChart';
-import { InstrumentStatusPanel } from './InstrumentStatusPanel';
+import { generateChromatogram, generatePreviewBaseline } from '../data/defaults.js';
+import { AssistantBar } from './AssistantBar.jsx';
+import { ChromatogramChart } from './ChromatogramChart.jsx';
+import { InstrumentStatusPanel } from './InstrumentStatusPanel.jsx';
 
-interface RealtimeAnalysisProps {
-  onNavigate: (screen: ScreenId, initialMethodTab?: MethodTabId) => void;
-  activeMethod: MethodParams;
-  instrument: InstrumentState;
-  onTogglePump: () => void;
-  onToggleOven: () => void;
-  onStartSingleRun: () => void;
-  onStopRun: () => void;
-  onResetRun: () => void;
-}
+/**
+ * @typedef {import('../types/lc20.js').InstrumentState} InstrumentState
+ * @typedef {import('../types/lc20.js').MethodParams} MethodParams
+ * @typedef {import('../types/lc20.js').MethodTabId} MethodTabId
+ * @typedef {import('../types/lc20.js').ScreenId} ScreenId
+ */
 
-export const RealtimeAnalysis: React.FC<RealtimeAnalysisProps> = ({
+/**
+ * @param {{
+ *   onNavigate: (screen: ScreenId, initialMethodTab?: MethodTabId) => void,
+ *   activeMethod: MethodParams,
+ *   instrument: InstrumentState,
+ *   onTogglePump: () => void,
+ *   onToggleOven: () => void,
+ *   onStartSingleRun: () => void,
+ *   onStopRun: () => void,
+ *   onResetRun: () => void
+ * }} props
+ */
+export const RealtimeAnalysis = ({
   onNavigate,
   activeMethod,
   instrument,

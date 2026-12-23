@@ -1,20 +1,25 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Droplets, Gauge, Thermometer } from 'lucide-react';
 import {
   computeSimulatedPressure,
   getGradientProfile,
   samplePumpBAtTime,
-} from '../data/defaults';
-import { InstrumentState, MethodParams } from '../types/lc20';
+} from '../data/defaults.js';
 
-interface InstrumentStatusPanelProps {
-  activeMethod: MethodParams;
-  instrument: InstrumentState;
-  onTogglePump?: () => void;
-  onToggleOven?: () => void;
-}
+/**
+ * @typedef {import('../types/lc20.js').InstrumentState} InstrumentState
+ * @typedef {import('../types/lc20.js').MethodParams} MethodParams
+ */
 
-export const InstrumentStatusPanel: React.FC<InstrumentStatusPanelProps> = ({
+/**
+ * @param {{
+ *   activeMethod: MethodParams,
+ *   instrument: InstrumentState,
+ *   onTogglePump?: () => void,
+ *   onToggleOven?: () => void
+ * }} props
+ */
+export const InstrumentStatusPanel = ({
   activeMethod,
   instrument,
   onTogglePump,
